@@ -50,7 +50,7 @@ POST /v1/nonces  {"certificate": "eyJ...", "site_key": "sk_pub_...", "count": 5}
 When you name a `site_key`, that site must be on the Growth, Scale or Enterprise tier. For a Free
 tier site the answer is `refill-not-allowed`: solve a new challenge instead.
 
-Each pass is single-use and site-bound. Certificate validity: 60 minutes. Pass validity: 10 minutes.
+Each pass is single-use; one requested for a site works only there. Certificate validity: 60 minutes. Pass validity: 10 minutes.
 
 ## Scoring
 

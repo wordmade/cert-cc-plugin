@@ -31,24 +31,33 @@ jobs:
           }
           echo "SKILL.md frontmatter OK."
 
-      - name: Scan for internal references
+      - name: Look for secrets
+        env:
+          VERSION: 8.30.1
+          SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
         run: |
-          echo "Scanning for internal references that should not be public..."
+          git archive --output="$RUNNER_TEMP/tree.tar" HEAD
+          cd "$RUNNER_TEMP"
+          mkdir tree
+          tar xf tree.tar -C tree
+          curl -fsSLo gitleaks.tar.gz "https://github.com/gitleaks/gitleaks/releases/download/v${VERSION}/gitleaks_${VERSION}_linux_x64.tar.gz"
+          echo "$SHA256  gitleaks.tar.gz" | sha256sum -c -
+          tar xzf gitleaks.tar.gz gitleaks
+          ./gitleaks dir tree --redact --no-banner
+
+      - name: Look for home paths, e-mail addresses and internal host names
+        run: |
           FAILED=0
-
-          # Strict scan: all plugin content (no localhost, no internal refs)
-          if grep -rn "docs/architecture/\|sources/internal/\|huru-io\|localhost:[0-9]\|stack[0-9]" \
-            skills/certification/SKILL.md .claude-plugin/ README.md 2>/dev/null; then
-            echo "ERROR: Found internal references."
-            FAILED=1
-          fi
-
-          if [ "$FAILED" = "1" ]; then
-            echo ""
-            echo "These must be removed before publishing."
-            exit 1
-          fi
-          echo "No internal references found. Clean."
+          find_in_text() { # WHAT PATTERN [ALLOWED]
+            if git grep -nIoE "$2" -- . ':!.github' | grep -vE "${3:-^$}"; then
+              echo "ERROR: $1 does not belong here."
+              FAILED=1
+            fi
+          }
+          find_in_text "a home path" '(/home|/Users)/[A-Za-z0-9._-]+'
+          find_in_text "an e-mail address" '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}' '@(wordmade\.world|example\.(com|org|net))$'
+          find_in_text "an internal host name" 'localhost:[0-9]+|[A-Za-z0-9-]+\.(svc|local|internal|lan)\b|\b(10|192\.168|172\.(1[6-9]|2[0-9]|3[01]))(\.[0-9]{1,3}){2,3}\b'
+          exit "$FAILED"
 
       - name: Validate plugin.json
         run: |
