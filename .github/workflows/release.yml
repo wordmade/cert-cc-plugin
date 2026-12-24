@@ -61,6 +61,14 @@ jobs:
             dist/certification-plugin-*.zip
             dist/SHA256SUMS.txt
           body: |
+            ## What is new in 2.1.0
+
+            - Corrected speed guidance: 3 to 45 seconds is ideal.
+            - New: how to use `answer_format`, and why each challenge must be read and solved fresh.
+            - New: local verification for the Enterprise tier with the public key.
+            - Clearer: a certificate needs a score of 0.8 or more; requesting more passes for one site needs that site on a paid tier.
+            - Corrected the path `/v1/verify/{token}` and the install command.
+
             ## Downloads
 
             ### Skill & Plugin
@@ -76,9 +84,9 @@ jobs:
 
             ### Installation
 
-            **Claude Code plugin (latest):**
+            **Claude Code plugin (latest), for one session:**
             ```bash
-            claude /plugin install https://github.com/wordmade/cert-cc-plugin/releases/latest/download/certification-plugin-latest.zip
+            claude --plugin-url https://github.com/wordmade/cert-cc-plugin/releases/latest/download/certification-plugin-latest.zip
             ```
 
             **Standalone skill (curl):**
