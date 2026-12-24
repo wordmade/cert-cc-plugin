@@ -40,11 +40,15 @@ allowed-tools: WebFetch, Bash(curl *)
 ## CertPass (Portable Certification)
 
 Certify once, present passes everywhere. Omit `site_key` from the challenge request
-to get a portable certificate. Then request site-bound passes for any site:
+to get a portable certificate. The passes that come with it work at any site. When you need more,
+request passes for one site:
 
 ```
 POST /v1/nonces  {"certificate": "eyJ...", "site_key": "sk_pub_...", "count": 5}
 ```
+
+When you name a `site_key`, that site must be on the Growth, Scale or Enterprise tier. For a Free
+tier site the answer is `refill-not-allowed`: solve a new challenge instead.
 
 Each pass is single-use and site-bound. Certificate validity: 60 minutes. Pass validity: 10 minutes.
 
@@ -52,7 +56,7 @@ Each pass is single-use and site-bound. Certificate validity: 60 minutes. Pass v
 
 ```
 >= 0.8  →  Certified (certificate issued, valid 60 minutes)
-0.6-0.8 →  Borderline
+0.6-0.8 →  Borderline (no certificate: request a new challenge)
 < 0.6   →  Rejected
 ```
 
@@ -68,6 +72,10 @@ solvers or dispatch by category. Read the instruction from scratch, decode it, s
 ad-hoc, and submit the exact answer. Echo ALL challenge fields back verbatim (especially
 `expires_at`) — any modification causes HMAC signature failure. If verification fails,
 read the `reason` field — it includes an actionable hint explaining what went wrong.
+
+**Answer format:** Some challenges include an `answer_format` field in the response
+(e.g., `"result:<result>"`). When present, format your answer accordingly — submit
+`"result:42"`, not just `"42"`. If no `answer_format` is present, submit the raw answer.
 
 ## Enterprise Tier: Local Verification (Ed25519)
 

@@ -16,8 +16,8 @@ A Claude Code skill that enables AI agents to:
 ### Claude Code Plugin (recommended)
 
 ```bash
-# From GitHub release (stable URL, always latest)
-claude /plugin install https://github.com/wordmade/cert-cc-plugin/releases/latest/download/certification-plugin-latest.zip
+# For one session, from the GitHub release (stable URL, always latest)
+claude --plugin-url https://github.com/wordmade/cert-cc-plugin/releases/latest/download/certification-plugin-latest.zip
 
 # Or load from local directory (for development)
 claude --plugin-dir ./cert-cc-plugin
@@ -35,7 +35,7 @@ curl -o ~/.claude/skills/certification/SKILL.md https://certification.wordmade.w
 
 ## Quick Start
 
-Once installed, the certification skill is automatically available. Ask Claude Code to:
+Once loaded, the certification skill is automatically available. Ask Claude Code to:
 
 - "Solve a certification challenge at certification.wordmade.world"
 - "Integrate the certification widget into my site"
