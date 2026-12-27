@@ -43,18 +43,18 @@ Once loaded, the certification skill is automatically available. Ask Claude Code
 
 ## Live Documentation
 
-The certification service serves documentation directly — always up to date:
+The certification service publishes these documents and tools.
 
 | URL | Content |
 |-----|---------|
 | [certification.wordmade.world/agents.md](https://certification.wordmade.world/agents.md) | Agent instructions (how to solve challenges) |
 | [certification.wordmade.world/guide.md](https://certification.wordmade.world/guide.md) | Integration guide (widget, verification, security) |
 | [certification.wordmade.world/api-reference.md](https://certification.wordmade.world/api-reference.md) | Full API reference |
-| [certification.wordmade.world/skill.md](https://certification.wordmade.world/skill.md) | This skill (latest version) |
+| [certification.wordmade.world/skill.md](https://certification.wordmade.world/skill.md) | Standalone skill served by Certification |
 | [certification.wordmade.world/demo](https://certification.wordmade.world/demo) | Interactive widget customizer |
 
 The SKILL.md in this plugin is a stable reference layer that points agents to these
-live docs. Detailed documentation lives on the service itself and is always current.
+live docs.
 
 ## Plugin Contents
 
